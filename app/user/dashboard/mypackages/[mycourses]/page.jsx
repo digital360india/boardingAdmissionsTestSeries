@@ -65,6 +65,7 @@ const Page = () => {
     }
     return text;
   };
+
   return (
     <div className="container mx-auto p-4">
       <button

@@ -36,12 +36,18 @@ const MyCoursesPage = () => {
       setLoading(false);
     }
   };
+  console.log(user)
 
   useEffect(() => {
     fetchPackages();
   }, [user]);
 
-  if (loading) return <div><Loading /></div>;
+  if (loading)
+    return (
+      <div>
+        <Loading />
+      </div>
+    );
   if (error) return <div>{error}</div>;
 
   return (
@@ -85,14 +91,14 @@ const MyCoursesPage = () => {
                     <h2 className="text-[16px] font-semibold text-[#075D70]">
                       {pkg.packageName}
                     </h2>
-                    
+
                     <p className="text-[#777777] text-[12px] ">
                       Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                       Duis pulvinar magna risus, et iaculis libero elementum at.
                       Etiam pellentesque ut massa ut gravida. Proin eget neque
                       elementum
                     </p>
-                   
+
                     <div className=" ">
                       <Link
                         className="flex w-full"
@@ -113,7 +119,9 @@ const MyCoursesPage = () => {
           </div>
         </div>
       ) : (
-        <div><Loading /></div>
+        <div>
+          <Loading />
+        </div>
       )}
     </>
   );

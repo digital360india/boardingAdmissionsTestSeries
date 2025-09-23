@@ -846,3 +846,4 @@ const CoursePackagesList = ({ coursePackages, onDelete, setIsModalOpen }) => {
 };
 
 export default CoursePackagesList;
+  

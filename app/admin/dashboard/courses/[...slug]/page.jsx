@@ -552,11 +552,11 @@ const CoursePage = () => {
       </div>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4 text-gray-800">
-        Add Chapter
+        Add Module
       </h2>
       <div className="mb-6">
         <label className="block text-15px font-semibold text-neutral02 mb-2">
-          Chapter Name:
+          Module Name:
         </label>
         <input
           type="text"
@@ -573,7 +573,7 @@ const CoursePage = () => {
           onClick={handleAddChapter}
           className="bg-green-600 text-white p-3 rounded-lg hover:bg-green-700 transition-colors"
         >
-          Add Chapter
+          Add Module
         </button>
 
         <button
@@ -588,7 +588,7 @@ const CoursePage = () => {
         <div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50">
           <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
             <h3 className="text-2xl font-semibold mb-4">
-              Add Lectures to Chapter
+              Add Lectures to Module
             </h3>
             {newChapter.lectures.map((lecture, idx) => (
               <div key={idx} className="mb-6">
@@ -674,7 +674,7 @@ const CoursePage = () => {
                 onClick={handleAddLectureToChapter}
                 className="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors"
               >
-                Add Lectures to Chapter
+                Add Lectures to Module
               </button>
               <button
                 onClick={() => {
@@ -692,7 +692,7 @@ const CoursePage = () => {
       )}
 
       <div className="mt-8">
-        <h2 className="text-2xl font-semibold mb-4 text-gray-800">Chapters</h2>
+        <h2 className="text-2xl font-semibold mb-4 text-gray-800">Modules</h2>
         <ul>
           {course.chapters?.map((chapter, index) => (
             <li
