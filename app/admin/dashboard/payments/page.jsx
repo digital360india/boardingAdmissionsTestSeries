@@ -1,7 +1,7 @@
 "use client"
 import { useState, useEffect } from 'react';
 import { db } from '@/firebase/firebase';
-import { collection, getDocs, deleteDoc, doc, setDoc } from 'firebase/firestore';
+import { collection, getDocs, deleteDoc, doc, setDoc, updateDoc } from 'firebase/firestore';
 import {
   Container,
   TextField,
@@ -106,6 +106,19 @@ const generateCustomId = (name) => {
     }
   };
 
+  // Mark a pending payment as paid (one-way — does nothing if already paid)
+  const markAsPaid = async (payment) => {
+    if (payment.paid) return; // already paid, do nothing
+    try {
+      await updateDoc(doc(db, 'payments', payment.id), { paid: true });
+      setPayments((prev) =>
+        prev.map((p) => (p.id === payment.id ? { ...p, paid: true } : p))
+      );
+    } catch (error) {
+      console.error('Error marking payment as paid:', error);
+    }
+  };
+
   return (
     <Container sx={{ mt: 4 }}>
       <Typography variant="h4" gutterBottom>
@@ -153,7 +166,7 @@ const generateCustomId = (name) => {
                 setFormData({ ...formData, phone: e.target.value })
               }
             />
-            <TextField
+            {/* <TextField
               label="Address"
               variant="outlined"
               fullWidth
@@ -161,8 +174,8 @@ const generateCustomId = (name) => {
               onChange={(e) =>
                 setFormData({ ...formData, address: e.target.value })
               }
-            />
-            <TextField
+            /> */}
+            {/* <TextField
               label="City"
               variant="outlined"
               fullWidth
@@ -170,7 +183,7 @@ const generateCustomId = (name) => {
               onChange={(e) =>
                 setFormData({ ...formData, city: e.target.value })
               }
-            />
+            /> */}
             <TextField
               label="Payment Title"
               variant="outlined"
@@ -180,7 +193,7 @@ const generateCustomId = (name) => {
                 setFormData({ ...formData, paymentTitle: e.target.value })
               }
             />
-      <TextField
+      {/* <TextField
               label="Coupon"
               variant="outlined"
               fullWidth
@@ -188,8 +201,8 @@ const generateCustomId = (name) => {
               onChange={(e) =>
                 setFormData({ ...formData, coupon: e.target.value })
               }
-            />
-               <TextField
+            /> */}
+               {/* <TextField
               label="Coupon Percentage"
               variant="outlined"
               fullWidth
@@ -199,7 +212,7 @@ const generateCustomId = (name) => {
               onChange={(e) =>
                 setFormData({ ...formData, couponPercentage: e.target.value })
               }
-            />
+            /> */}
             <TextField
               label="Payment Price"
               variant="outlined"
@@ -243,7 +256,12 @@ const generateCustomId = (name) => {
                       Paid
                     </span>
                   ) : (
-                    <span className="bg-red-500 px-2 py-1 rounded text-white">
+                    <span
+                      onClick={() => markAsPaid(payment)}
+                      style={{ cursor: 'pointer' }}
+                      className="bg-red-500 px-2 py-1 rounded text-white"
+                      title="Click to mark as paid"
+                    >
                       Pending
                     </span>
                   )}
