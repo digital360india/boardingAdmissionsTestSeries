@@ -4,6 +4,7 @@ module.exports = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,tsx}",
   ],
   theme: {
     extend: {
@@ -26,6 +27,7 @@ module.exports = {
         background04: "#5882E6",
         background05:"#075D70",
         background06:"#F8FAFB",
+        primary: "#005c71",
         primary01: "#7791A1",
         primary02: "#075D70",
         primary03: "#5C616E",

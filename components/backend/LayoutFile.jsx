@@ -26,7 +26,7 @@ export default function LayoutFile({ children }) {
           isSidebarOpen ? "ml-72" : "ml-[85px]"
         }`}
       >
-        <TopNavBar />
+        {/* <TopNavBar /> */}
         <main className="flex-grow p-4 ">{children}</main>
       </div>
       <div

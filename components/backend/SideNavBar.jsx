@@ -4,42 +4,85 @@ import { useRouter } from "next/navigation";
 import React, { useContext } from "react";
 import {
   FaBook,
+  FaBookmark,
+  FaClipboardCheck,
   FaEdit,
   FaHome,
+  FaMedal,
   FaPen,
+  FaRupeeSign,
   FaSignOutAlt,
+  FaTrophy,
   FaUser,
+  FaVideo,
 } from "react-icons/fa";
 import { usePathname } from "next/navigation";
 import { UserContext } from "@/providers/userProvider";
+import { FaHandshakeSimple } from "react-icons/fa6";
 
 export const SideNavBar = ({ isSidebarOpen, setIsSidebarOpen }) => {
   const router = useRouter();
   const { handleLogout } = useContext(UserContext);
   const Menus = [
-    { title: "Home", src: "/user/dashboard", icon: <FaHome /> }, 
-
+    { title: "Dashboard", src: "/user/dashboard", icon: <FaHome /> },
     {
-      title: "My Tests",
+      title: "My Class",
+      src: "/user/dashboard/classes",
+      icon: <FaVideo />,
+    },
+    {
+      title: "Lessons Material",
+      src: "/user/dashboard/lessons",
+      icon: <FaBookmark />,
+    },
+    {
+      title: "Mock Tests",
       src: "/user/dashboard/mytests",
       icon: <FaPen />,
     },
+
     {
-      title: "My Results",
-      src: "/user/dashboard/myresults",
-      icon: <FaBook />,
+      title: "Doubts",
+      src: "/user/dashboard/doubts",
+      icon: <FaPen />,
     },
+    {
+      title: "Badges",
+      src: "/user/dashboard/badges",
+      icon: <FaMedal />,
+    },
+
+    {
+      title: "Leaderboard",
+      src: "/user/dashboard/leaderboard",
+      icon: <FaTrophy />,
+    },
+    {
+      title: "Inclusion",
+      src: "/user/dashboard/inclusion",
+      icon: <FaHandshakeSimple />,
+    },
+    {
+      title: "My Fees",
+      src: "/user/dashboard/myresults",
+      icon: <FaRupeeSign />,
+    },
+    // {
+    //   title: "My Results",
+    //   src: "/user/dashboard/myresults",
+    //   icon: <FaBook />,
+    // },
   ];
   const path = usePathname();
 
   return (
     <>
       <div
-        className={`fixed top-0 left-0 h-screen bg-white p-5 pt-8 duration-300 flex flex-col ${
+        className={`fixed top-0 left-0 h-screen bg-[#005c71] p-5 pt-8 duration-300 flex flex-col ${
           isSidebarOpen ? "w-72" : "w-[85px]"
         }`}
       >
-        <div
+        {/* <div
           className={`absolute cursor-pointer right-5 top-14 bg-theme-primary border-[#fff] border-2 rounded-full p-2 ${
             !isSidebarOpen && "rotate-180"
           }`}
@@ -59,7 +102,7 @@ export const SideNavBar = ({ isSidebarOpen, setIsSidebarOpen }) => {
               />
             </g>
           </svg>
-        </div>
+        </div> */}
 
         {/* Sidebar Logo */}
         <div className="flex items-center justify-center px-2">
@@ -78,14 +121,14 @@ export const SideNavBar = ({ isSidebarOpen, setIsSidebarOpen }) => {
           </div>
         </div>
 
-        <ul className="pt-6 flex-1">
-          <div className="flex items-center gap-6 bg-[#075D70] text-white font-bold text-[18px] rounded-lg px-6 py-2 w-full cursor-pointer">
-            <img src="/Graph1.svg" className="h-10 w-10" alt="graph1" /> Dashboard
-          </div>
+        <ul className="pt-6 flex-1 min-h-0 overflow-x-hidden overflow-y-auto">
+          {/* <div className="flex items-center gap-6 bg-[#075D70] text-white font-bold text-[18px] rounded-lg px-6 py-2 w-full cursor-pointer">
+            <img src="/Graph1.svg" className="h-7 w-7" alt="graph1" /> Dashboard
+          </div> */}
           {Menus.map((Menu, index) => (
             <li
               key={index}
-              className={`text-[#000000B2] text-sm items-center ${
+              className={`text-white text-sm items-center ${
                 Menu.gap ? "mt-9" : "mt-[1rem]"
               } ${index === 0 && "bg-light-[#fff]"}`}
             >
@@ -95,7 +138,7 @@ export const SideNavBar = ({ isSidebarOpen, setIsSidebarOpen }) => {
                   path === Menu.src ||
                   (index !== 0 && path.startsWith(Menu.src))
                     ? "flex items-center gap-6 border-l-4 border-[#075D70] bg-[#297383E5] text-white font-bold rounded-r-lg p-2 w-full cursor-pointer"
-                    : "flex items-center gap-6 hover:border-[#075D70] rounded-md p-2 w-full cursor-pointer"
+                    : "flex items-center gap-6 hover:border-[#075D70] rounded-md p-2 w-full cursor-pointer min-w-max"
                 }`}
               >
                 <span className={`text-xl ${!isSidebarOpen && "text-center"}`}>
@@ -111,7 +154,7 @@ export const SideNavBar = ({ isSidebarOpen, setIsSidebarOpen }) => {
               </Link>
             </li>
           ))}
-          <button
+          {/* <button
             onClick={handleLogout}
             className={`${
               isSidebarOpen
@@ -129,9 +172,8 @@ export const SideNavBar = ({ isSidebarOpen, setIsSidebarOpen }) => {
             >
               Log Out
             </span>
-          </button>
+          </button> */}
         </ul>
-
         {/* <div className="mt-auto flex items-center gap-6 border border-[#FFFFFF40] hover:border-[#FFFFFF] rounded-md w-full cursor-pointer">
           <button
             onClick={handleLogout}
